@@ -22,6 +22,7 @@ describe("parseSiteConfig defaults", () => {
 
   it("leaves optional details unset so their UI stays hidden", () => {
     expect(site.contact).toEqual({});
+    expect(site.examplePhone).toBeUndefined();
     expect(site.company.addressLines).toEqual([]);
     expect(site.announcement).toBeUndefined();
     expect(site.proof).toEqual({
@@ -101,6 +102,21 @@ describe("parseSiteConfig overrides", () => {
       text: "Now onboarding design partners",
       href: "/early-access",
     });
+  });
+
+  it("keeps the display-only number out of client contact details", () => {
+    const example = "+44 (0)20 7946 0958";
+    const { site } = parse({ SITE_EXAMPLE_PHONE: ` ${example} `, SITE_CONTACT_PHONE: " " });
+    expect(site.examplePhone).toBe(example);
+    expect(toPublicSite(site).contact.phone).toBeUndefined();
+    expect(toPublicSite(site)).not.toHaveProperty("examplePhone");
+  });
+
+  it("prefers an explicit contact number regardless of its digits", () => {
+    const number = "+91 79 0048 2716";
+    const { site } = parse({ SITE_EXAMPLE_PHONE: number, SITE_CONTACT_PHONE: number });
+    expect(site.examplePhone).toBeUndefined();
+    expect(toPublicSite(site).contact.phone).toBe(number);
   });
 
   it("derives a legible accent palette", () => {

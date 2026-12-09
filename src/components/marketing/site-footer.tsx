@@ -13,6 +13,7 @@ import { capabilities } from "@/content/capabilities";
 import { solutions } from "@/content/solutions";
 import { telHref } from "@/lib/phone";
 import type { AppRoute } from "@/lib/routes";
+import { ExamplePhone } from "./example-phone";
 import { InlineAddress } from "./inline-address";
 import { Container } from "./layout";
 
@@ -90,8 +91,9 @@ const linkClasses = "text-sm text-fg-subtle transition-colors hover:text-fg";
 export function SiteFooter() {
   const columns = buildColumns();
   const social = socialLinks.filter((item) => site.social[item.key]);
-  const { company } = site;
+  const { company, examplePhone } = site;
   const { email, phone } = site.contact;
+  const hasPhone = Boolean(phone || examplePhone);
   // A legal name such as "Example, Inc." already carries the period that ends the sentence.
   const copyrightOwner = company.legalName.replace(/\.$/, "");
 
@@ -165,14 +167,14 @@ export function SiteFooter() {
             </p>
             {company.registration ? <p>{company.registration}</p> : null}
           </div>
-          {company.addressLines.length > 0 || phone || email ? (
+          {company.addressLines.length > 0 || hasPhone || email ? (
             <address className="min-w-0 space-y-1 not-italic md:text-right">
               {company.addressLines.length > 0 ? (
                 <p className="md:text-balance">
                   <InlineAddress lines={company.addressLines} />
                 </p>
               ) : null}
-              {phone || email ? (
+              {hasPhone || email ? (
                 // Stacked on phones; one line with a separator where there is room for both.
                 <p className="flex flex-col items-start gap-1 md:flex-row md:flex-wrap md:justify-end md:gap-x-2.5">
                   {phone ? (
@@ -182,8 +184,10 @@ export function SiteFooter() {
                     >
                       {phone}
                     </a>
+                  ) : examplePhone ? (
+                    <ExamplePhone number={examplePhone} />
                   ) : null}
-                  {phone && email ? (
+                  {hasPhone && email ? (
                     <span aria-hidden="true" className="hidden md:inline">
                       ·
                     </span>

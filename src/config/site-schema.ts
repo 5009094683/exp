@@ -54,6 +54,8 @@ export type SiteConfig = {
     privacy?: string;
     phone?: string;
   };
+  /** Display only, never a contact channel. Omitted when a real phone is configured. */
+  examplePhone?: string;
   social: {
     x?: string;
     linkedin?: string;
@@ -151,6 +153,7 @@ export const SITE_SETTING_NAMES: readonly string[] = [
   "SITE_SECURITY_EMAIL",
   "SITE_PRIVACY_EMAIL",
   "SITE_CONTACT_PHONE",
+  "SITE_EXAMPLE_PHONE",
   "SITE_SOCIAL_X",
   "SITE_SOCIAL_LINKEDIN",
   "SITE_SOCIAL_GITHUB",
@@ -355,6 +358,7 @@ export function parseSiteConfig(
 
   const xUrl = url("SITE_SOCIAL_X");
   const xHandle = xUrl ? new URL(xUrl).pathname.split("/").filter(Boolean)[0] : undefined;
+  const phone = text("SITE_CONTACT_PHONE");
 
   const site: SiteConfig = {
     product: {
@@ -384,8 +388,9 @@ export function parseSiteConfig(
       support: email("SITE_SUPPORT_EMAIL"),
       security: email("SITE_SECURITY_EMAIL"),
       privacy: email("SITE_PRIVACY_EMAIL"),
-      phone: text("SITE_CONTACT_PHONE"),
+      phone,
     },
+    examplePhone: phone ? undefined : text("SITE_EXAMPLE_PHONE"),
     social: {
       x: xUrl,
       linkedin: url("SITE_SOCIAL_LINKEDIN"),

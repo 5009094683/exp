@@ -92,6 +92,7 @@ describe("structured data", () => {
       SITE_COMPANY_FOUNDED: "2025",
       SITE_CONTACT_EMAIL: "hello@example.com",
       SITE_CONTACT_PHONE: "+1 555 0100",
+      SITE_EXAMPLE_PHONE: "+91 79 0048 2716",
       SITE_SOCIAL_LINKEDIN: "https://www.linkedin.com/company/example",
       SITE_SOCIAL_GITHUB: "https://github.com/example",
     });
@@ -105,6 +106,13 @@ describe("structured data", () => {
       telephone: "+1 555 0100",
       sameAs: ["https://www.linkedin.com/company/example", "https://github.com/example"],
     });
+  });
+
+  it("omits a display-only phone from the entire structured-data graph", () => {
+    const example = "+44 (0)20 7946 0958";
+    const data = structuredData({ SITE_EXAMPLE_PHONE: example });
+    expect(data.organization).not.toHaveProperty("telephone");
+    expect(serializeJsonLd(data)).not.toContain(example);
   });
 
   it("cannot break out of its script tag", () => {

@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LeadFormCard } from "@/components/leads/lead-form-card";
+import { ExamplePhone } from "@/components/marketing/example-phone";
 import { Container, Eyebrow } from "@/components/marketing/layout";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
@@ -75,20 +76,11 @@ export default function ContactPage() {
   const { addressLines, legalName } = site.company;
 
   return (
-    <section className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-grid mask-b-from-10% mask-b-to-70% opacity-60"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-56 left-1/4 h-[460px] w-[760px] -translate-x-1/2 rounded-full bg-accent/20 blur-[130px]"
-      />
-
+    <section className="relative overflow-hidden field-desk">
       <Container className="relative grid gap-14 py-16 md:py-24 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div className="lg:pt-4">
           <Eyebrow className="animate-fade-up">Contact</Eyebrow>
-          <h1 className="mt-5 animate-fade-up text-gradient text-4xl leading-[1.06] font-semibold tracking-[-0.03em] anim-delay-75 md:text-5xl">
+          <h1 className="mt-5 animate-fade-up font-editorial text-5xl leading-[1.03] tracking-[-0.045em] anim-delay-75 md:text-7xl">
             Talk to the team
           </h1>
           <p className="mt-5 max-w-lg animate-fade-up text-lg leading-relaxed text-fg-muted anim-delay-150">
@@ -118,6 +110,12 @@ export default function ContactPage() {
             </ul>
           ) : null}
 
+          {site.examplePhone ? (
+            <p className="mt-8 text-sm text-fg-muted">
+              <ExamplePhone number={site.examplePhone} />
+            </p>
+          ) : null}
+
           {addressLines.length > 0 ? (
             <div className="mt-8 flex gap-4">
               <MapPin className="mt-0.5 size-[18px] shrink-0 text-accent-text" aria-hidden="true" />
@@ -144,7 +142,11 @@ export default function ContactPage() {
           </p>
         </div>
 
-        <div className="animate-fade-up self-start rounded-2xl border border-line-strong bg-surface p-6 shadow-2xl edge-highlight shadow-black/40 anim-delay-150 sm:p-8">
+        <div
+          id="contact-form"
+          tabIndex={-1}
+          className="animate-fade-up self-start rounded-2xl border border-line-strong bg-surface p-6 shadow-2xl edge-highlight shadow-black/40 anim-delay-150 sm:p-8"
+        >
           <LeadFormCard
             variant="contact"
             source="contact-page"

@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   },
   description: site.product.description,
   applicationName: site.product.name,
+  // Keep iOS Safari from turning the display-only example into a dial link.
+  ...(site.examplePhone ? { formatDetection: { telephone: false } } : {}),
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [

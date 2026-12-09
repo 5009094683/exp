@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { EarlyAccessButton } from "@/components/leads/early-access-button";
 import { CtaBand } from "@/components/marketing/cta-band";
+import { ExamplePhone } from "@/components/marketing/example-phone";
 import { InlineAddress } from "@/components/marketing/inline-address";
 import { Container, Eyebrow, Section, SectionHeading } from "@/components/marketing/layout";
 import { PageHero } from "@/components/marketing/page-hero";
@@ -67,19 +68,19 @@ export default function CompanyPage() {
     ...(company.addressLines.length > 0
       ? [{ label: "Address", value: <InlineAddress lines={company.addressLines} /> }]
       : []),
-    ...(phone
-      ? [
-          {
-            label: "Phone",
-            value: (
-              <a href={telHref(phone)} className={factLink}>
-                {phone}
-              </a>
-            ),
-          },
-        ]
-      : []),
   ];
+  if (phone) {
+    facts.push({
+      label: "Phone",
+      value: (
+        <a href={telHref(phone)} className={factLink}>
+          {phone}
+        </a>
+      ),
+    });
+  } else if (site.examplePhone) {
+    facts.push({ label: "Phone", value: <ExamplePhone number={site.examplePhone} /> });
+  }
 
   return (
     <>

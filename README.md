@@ -70,29 +70,32 @@ A value can come from three places. The first one that sets a variable wins:
 site anyway, so it only takes `SITE_*` settings; a unit test fails on anything else. Webhook URLs,
 API keys and the other `LEADS_*` values belong in the host's settings or in `.env.local`.
 
-`.env` currently holds the site's address, the company's phone number and its postal address.
-Replace them there if they change, or if you reuse this code for another company.
+`.env` sets the site's address, postal address and a display-only example number,
+`+91 79 0048 2716` (`SITE_EXAMPLE_PHONE`). The example is labelled and points readers to the contact
+form. Set `SITE_CONTACT_PHONE` to a working number on your host or in `.env.local` to replace the
+example everywhere and enable dial links and the Organization's `telephone` structured data.
+Leave both phone settings empty to hide the number entirely.
 
 Two rules apply throughout:
 
 - **`SITE_*` values are read at build time**, because pages are prerendered. Change a value, then
   redeploy.
-- **An unset value hides the related interface.** There are no placeholders: without a sales
-  address there is no sales channel on the contact page, and without customers there is no
-  customer strip.
+- **An unset value hides the related interface.** Without a sales address there is no sales
+  channel on the contact page, and without customers there is no customer strip.
 
-| Group              | Variables                                                                                                                                             |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Product            | `SITE_PRODUCT_NAME`, `SITE_PRODUCT_TAGLINE`, `SITE_PRODUCT_DESCRIPTION`, `SITE_URL`, `SITE_ACCENT_COLOR`                                              |
-| Company            | `SITE_COMPANY_NAME`, `SITE_COMPANY_LEGAL_NAME`, `SITE_COMPANY_ADDRESS`, `SITE_COMPANY_FOUNDED`, `SITE_COMPANY_REGISTRATION`                           |
-| Contact            | `SITE_CONTACT_EMAIL`, `SITE_SALES_EMAIL`, `SITE_SUPPORT_EMAIL`, `SITE_SECURITY_EMAIL`, `SITE_PRIVACY_EMAIL`, `SITE_CONTACT_PHONE`, `SITE_BOOKING_URL` |
-| Links              | `SITE_SOCIAL_X`, `SITE_SOCIAL_LINKEDIN`, `SITE_SOCIAL_GITHUB`, `SITE_SOCIAL_YOUTUBE`, `SITE_SOCIAL_DISCORD`, `SITE_STATUS_URL`, `SITE_CAREERS_URL`    |
-| Announcement bar   | `SITE_ANNOUNCEMENT_TEXT`, `SITE_ANNOUNCEMENT_HREF`                                                                                                    |
-| Legal pages        | `SITE_LEGAL_EFFECTIVE_DATE`, `SITE_LEGAL_JURISDICTION`                                                                                                |
-| Compliance roadmap | `SITE_COMPLIANCE_SOC2`, `SITE_COMPLIANCE_ISO27001`, `SITE_COMPLIANCE_GDPR`, `SITE_COMPLIANCE_HIPAA`                                                   |
-| Social proof       | `SITE_CUSTOMERS`, `SITE_TESTIMONIALS`, `SITE_TEAM`, `SITE_BACKERS`, `SITE_STATS`                                                                      |
-| Search engines     | `SITE_NOINDEX`, `SITE_GOOGLE_SITE_VERIFICATION`                                                                                                       |
-| Requests (runtime) | `LEADS_WEBHOOK_URL`, `RESEND_API_KEY`, `LEADS_TO_EMAIL`, `LEADS_FROM_EMAIL`, `LEADS_ALLOWED_ORIGINS`                                                  |
+| Group              | Variables                                                                                                                                          |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Product            | `SITE_PRODUCT_NAME`, `SITE_PRODUCT_TAGLINE`, `SITE_PRODUCT_DESCRIPTION`, `SITE_URL`, `SITE_ACCENT_COLOR`                                           |
+| Company            | `SITE_COMPANY_NAME`, `SITE_COMPANY_LEGAL_NAME`, `SITE_COMPANY_ADDRESS`, `SITE_COMPANY_FOUNDED`, `SITE_COMPANY_REGISTRATION`                        |
+| Contact            | `SITE_CONTACT_EMAIL`, `SITE_SALES_EMAIL`, `SITE_SUPPORT_EMAIL`, `SITE_SECURITY_EMAIL`, `SITE_PRIVACY_EMAIL`, `SITE_BOOKING_URL`                    |
+| Phone              | `SITE_CONTACT_PHONE`, `SITE_EXAMPLE_PHONE`                                                                                                         |
+| Links              | `SITE_SOCIAL_X`, `SITE_SOCIAL_LINKEDIN`, `SITE_SOCIAL_GITHUB`, `SITE_SOCIAL_YOUTUBE`, `SITE_SOCIAL_DISCORD`, `SITE_STATUS_URL`, `SITE_CAREERS_URL` |
+| Announcement bar   | `SITE_ANNOUNCEMENT_TEXT`, `SITE_ANNOUNCEMENT_HREF`                                                                                                 |
+| Legal pages        | `SITE_LEGAL_EFFECTIVE_DATE`, `SITE_LEGAL_JURISDICTION`                                                                                             |
+| Compliance roadmap | `SITE_COMPLIANCE_SOC2`, `SITE_COMPLIANCE_ISO27001`, `SITE_COMPLIANCE_GDPR`, `SITE_COMPLIANCE_HIPAA`                                                |
+| Social proof       | `SITE_CUSTOMERS`, `SITE_TESTIMONIALS`, `SITE_TEAM`, `SITE_BACKERS`, `SITE_STATS`                                                                   |
+| Search engines     | `SITE_NOINDEX`, `SITE_GOOGLE_SITE_VERIFICATION`                                                                                                    |
+| Requests (runtime) | `LEADS_WEBHOOK_URL`, `RESEND_API_KEY`, `LEADS_TO_EMAIL`, `LEADS_FROM_EMAIL`, `LEADS_ALLOWED_ORIGINS`                                               |
 
 Notes:
 
@@ -129,8 +132,8 @@ Cloudflare a rate limit also caps submissions per visitor; on Vercel, add a rate
 the firewall if you need one.
 
 If a request cannot be sent, the form offers a prefilled email to `SITE_CONTACT_EMAIL` and the
-phone number in `SITE_CONTACT_PHONE`, whichever are set. The same fallback applies on a host with
-no function runtime.
+phone number in `SITE_CONTACT_PHONE`, whichever are set. The example number is never offered as a
+fallback. The same behavior applies on a host with no function runtime.
 
 ## Deploy to Vercel
 
@@ -247,7 +250,7 @@ exist yet. Keep it that way until those things are real.
 
 | To change                                  | Edit                                                                                                                          |
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| Site address, phone number, postal address | `.env`                                                                                                                        |
+| Site URL, example number, postal address   | `.env`                                                                                                                        |
 | Names, other contact details, links, color | Environment variables (see [Configuration](#configuration))                                                                   |
 | Capability and audience pages              | `src/content/capabilities.ts`, `src/content/capability-pages.ts`, `src/content/solutions.ts`, `src/content/solution-pages.ts` |
 | Plans, rates and the estimator             | `src/content/pricing.ts` (the demo console's bill uses the same numbers)                                                      |

@@ -90,8 +90,9 @@ export function ProblemSection() {
       <Container>
         <SectionHeading
           className="reveal"
-          eyebrow="The gap"
-          title="Agents are easy to demo. Operating them is the hard part."
+          folio="01"
+          eyebrow="The operating problem"
+          title="What can an agent do without asking?"
           description="A prototype needs a model and a prompt. A fleet in production needs what every other production system has: scheduling, isolation, access control and a record of what happened."
         />
         <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
@@ -159,6 +160,7 @@ export function PlatformSection() {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             className="reveal"
+            folio="02"
             eyebrow="The platform"
             title="Six building blocks, one control plane"
             description={`${site.product.name} gives every agent the same foundations, so teams ship agents without rebuilding infrastructure each time.`}
@@ -261,8 +263,9 @@ export function HowItWorksSection() {
       <Container>
         <SectionHeading
           className="reveal"
+          folio="03"
           eyebrow="How it works"
-          title="From manifest to governed production in four steps"
+          title="From a manifest to a record of what ran"
           description="Agents, integrations and policies are plain files. Review them in pull requests and promote them through environments like any other change."
         />
         <div className="reveal mt-14">
@@ -323,9 +326,10 @@ export function FleetSection() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-end lg:gap-20">
           <SectionHeading
             className="reveal"
+            folio="04"
             eyebrow="Fleet operations"
             title="Built for fleets, not single agents"
-            description="Operate thousands of agents the way you operate services, with one place to see what each of them is doing right now."
+            description="Separate each tenant’s credentials, roll out one version at a time, and see which agents have reached their limits."
           />
           <FleetGrid className="reveal" />
         </div>
@@ -369,6 +373,7 @@ export function SolutionsSection() {
       <Container>
         <SectionHeading
           className="reveal"
+          folio="05"
           eyebrow="Who it's for"
           title="One platform, three ways to use it"
         />
@@ -459,9 +464,9 @@ export function SecuritySection() {
       <Container>
         <div className="grid gap-14 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
           <div className="reveal">
-            <Eyebrow>Security</Eyebrow>
-            <h2 className="mt-4 text-3xl leading-[1.1] font-semibold tracking-[-0.025em] text-fg md:text-[2.75rem]">
-              Controls your security team will recognize
+            <Eyebrow folio="06">Security</Eyebrow>
+            <h2 className="mt-4 font-editorial text-4xl leading-[1.04] tracking-[-0.04em] text-fg md:text-5xl">
+              What’s enforced. What’s on the roadmap.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-fg-muted">
               Agents act with real access to real systems. {site.product.name} applies the same
@@ -579,7 +584,8 @@ export function PricingTeaser() {
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             className="reveal"
-            eyebrow="Pricing"
+            folio="07"
+            eyebrow="Planned pricing"
             title="Pay per agent, plus what they run"
             description="A monthly price for each agent with executions included, metered usage beyond that, and licensing for large fleets."
           />

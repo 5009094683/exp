@@ -14,6 +14,7 @@ const links: NavLinkItem[] = [
   { href: "/docs", label: "Docs" },
   { href: "/security", label: "Security" },
   { href: "/company", label: "Company" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
@@ -54,7 +55,7 @@ export function SiteHeader() {
           <MobileNav
             platform={platformItems}
             solutions={solutionItems}
-            links={[...links, { href: "/contact", label: "Contact" }]}
+            links={links}
             brand={<Logo name={site.product.name} />}
             actions={
               <>

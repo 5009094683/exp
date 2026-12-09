@@ -7,7 +7,7 @@ import { Container } from "./layout";
 
 /** Closing call to action used at the bottom of marketing pages. */
 export function CtaBand({
-  title = "Put your agents into production with guardrails",
+  title = "Which action should your agent ask you about?",
   description,
   source,
 }: {
@@ -17,22 +17,17 @@ export function CtaBand({
   source: string;
 }) {
   return (
-    <section className="relative overflow-hidden border-t border-line">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-grid mask-radial-from-10% mask-radial-to-70% opacity-70"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-72 left-1/2 h-[520px] w-[980px] -translate-x-1/2 rounded-full bg-accent/25 blur-[140px]"
-      />
+    <section className="relative overflow-hidden border-t border-line field-desk">
       <Container className="relative py-24 text-center md:py-32">
-        <h2 className="reveal mx-auto max-w-3xl text-gradient text-4xl leading-[1.08] font-semibold tracking-[-0.03em] md:text-6xl">
+        <p className="mb-5 font-mono text-xs tracking-[0.12em] text-accent-text uppercase">
+          Private early access
+        </p>
+        <h2 className="reveal mx-auto max-w-3xl font-editorial text-5xl leading-[1.04] tracking-[-0.045em] md:text-6xl">
           {title}
         </h2>
         <p className="reveal mx-auto mt-6 max-w-xl text-lg leading-relaxed text-fg-muted">
           {description ??
-            `${site.product.name} is in private early access. Tell us what you want to build and we'll set up a workspace for your team.`}
+            `Tell the ${site.product.name} team what you’re building, which tools your agent needs, and where a person should make the call.`}
         </p>
         <div className="reveal mt-10 flex flex-wrap items-center justify-center gap-3">
           <EarlyAccessButton source={source} size="lg" />

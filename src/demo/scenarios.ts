@@ -53,6 +53,15 @@ const granted = (reason = "Tool is granted to this agent."): StepTemplate["polic
   reason,
 });
 
+/** Measurements in the checkout incident, shared by its trace and public field report. */
+export const checkoutIncident = {
+  id: "INC-7731",
+  service: "checkout-api",
+  baselineMs: 410,
+  detectedMs: 2840,
+  recoveredMs: 432,
+} as const;
+
 /**
  * Sample runs, written as step templates. `runs.ts` turns them into concrete
  * runs with timings. People, companies and identifiers are fictional.
@@ -1038,7 +1047,11 @@ export const scenarios: Record<string, Scenario[]> = {
           title: "Incident triggered",
           ref: "pagerduty · incident.triggered",
           ms: [3, 9],
-          output: { incident: "INC-7731", service: "checkout-api", alert: "p95 latency above 2s" },
+          output: {
+            incident: checkoutIncident.id,
+            service: checkoutIncident.service,
+            alert: "p95 latency above 2s",
+          },
         },
         {
           kind: "tool",
@@ -1047,7 +1060,11 @@ export const scenarios: Record<string, Scenario[]> = {
           ms: [360, 700],
           policy: granted(),
           input: { query: "p95:trace.http.request{service:checkout-api}", range: "1h" },
-          output: { p95_ms: 2840, baseline_ms: 410, started: "14 min ago" },
+          output: {
+            p95_ms: checkoutIncident.detectedMs,
+            baseline_ms: checkoutIncident.baselineMs,
+            started: "14 min ago",
+          },
         },
         {
           kind: "tool",
@@ -1117,7 +1134,7 @@ export const scenarios: Record<string, Scenario[]> = {
           ms: [360, 700],
           policy: granted(),
           input: { query: "p95:trace.http.request{service:checkout-api}", range: "5m" },
-          output: { p95_ms: 432, recovered: true },
+          output: { p95_ms: checkoutIncident.recoveredMs, recovered: true },
         },
         {
           kind: "tool",

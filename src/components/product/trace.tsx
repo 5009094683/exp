@@ -29,20 +29,14 @@ export function TraceWaterfall({
   run,
   selectedId,
   onSelect,
-  density = "comfortable",
-  animate = false,
   className,
 }: {
   run: Run;
   selectedId?: string;
-  onSelect?: (step: RunStep) => void;
-  density?: "comfortable" | "compact";
-  /** Stagger rows in on first paint (marketing visuals). */
-  animate?: boolean;
+  onSelect: (step: RunStep) => void;
   className?: string;
 }) {
   const layout = layoutWaterfall(run.steps);
-  const compact = density === "compact";
 
   return (
     <ol className={cn("flex flex-col", className)}>
@@ -57,35 +51,23 @@ export function TraceWaterfall({
           <>
             <span
               className={cn(
-                "inline-flex shrink-0 items-center justify-center rounded-md border border-line bg-white/[0.03]",
-                compact ? "size-6" : "size-7",
+                "inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-line bg-white/[0.03]",
                 pending ? "text-fg-faint" : kind.color,
               )}
             >
-              <kind.icon className={compact ? "size-3" : "size-3.5"} aria-hidden="true" />
+              <kind.icon className="size-3.5" aria-hidden="true" />
             </span>
 
-            <span
-              className={cn(
-                "min-w-0 shrink-0",
-                compact ? "w-[46%] sm:w-[38%]" : "w-[46%] md:w-[34%]",
-              )}
-            >
+            <span className="w-[46%] min-w-0 shrink-0 md:w-[34%]">
               <span
                 className={cn(
-                  "block truncate font-medium",
-                  compact ? "text-xs" : "text-[13px]",
+                  "block truncate text-[13px] font-medium",
                   pending ? "text-fg-subtle" : "text-fg",
                 )}
               >
                 {step.title}
               </span>
-              <span
-                className={cn(
-                  "block truncate font-mono text-fg-subtle",
-                  compact ? "text-[10px]" : "text-[11px]",
-                )}
-              >
+              <span className="block truncate font-mono text-[11px] text-fg-subtle">
                 {step.ref}
               </span>
             </span>
@@ -99,12 +81,10 @@ export function TraceWaterfall({
                     failed ? "bg-danger" : STEP_BAR[step.kind],
                     step.status === "waiting" && "animate-pulse-dot",
                     step.status === "running" && "animate-pulse-dot",
-                    animate && "origin-left animate-bar-grow",
                   )}
                   style={{
                     left: `${bar.left}%`,
                     width: `${bar.width}%`,
-                    animationDelay: animate ? `${300 + index * 90}ms` : undefined,
                   }}
                 />
               )}
@@ -112,46 +92,37 @@ export function TraceWaterfall({
 
             <span
               className={cn(
-                "ml-auto flex shrink-0 items-center justify-end gap-2 font-mono tabular-nums",
-                compact ? "w-16 text-[10px]" : "w-20 text-[11px]",
+                "ml-auto flex w-20 shrink-0 items-center justify-end gap-2 font-mono text-[11px] tabular-nums",
                 pending ? "text-fg-faint" : "text-fg-muted",
               )}
             >
               {pending ? "—" : formatDuration(step.durationMs)}
-              <StepStatusIcon status={step.status} className={compact ? "size-3" : undefined} />
+              <StepStatusIcon status={step.status} />
             </span>
           </>
         );
 
         const rowClasses = cn(
-          "flex w-full items-center gap-3 text-left transition-colors",
-          compact ? "px-3 py-1.5" : "px-4 py-2.5",
-          selected && "bg-accent/[0.09]",
-          onSelect && !selected && "hover:bg-white/[0.03]",
-          animate && "animate-fade-in",
+          "flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors",
+          selected ? "bg-accent/[0.09]" : "hover:bg-white/[0.03]",
         );
 
         return (
           <li
             key={step.id}
             className={cn("border-b border-line last:border-b-0", selected && "relative")}
-            style={animate ? { animationDelay: `${200 + index * 90}ms` } : undefined}
           >
             {selected ? (
               <span className="absolute inset-y-0 left-0 w-0.5 bg-accent-text" aria-hidden="true" />
             ) : null}
-            {onSelect ? (
-              <button
-                type="button"
-                onClick={() => onSelect(step)}
-                aria-current={selected ? "step" : undefined}
-                className={rowClasses}
-              >
-                {content}
-              </button>
-            ) : (
-              <div className={rowClasses}>{content}</div>
-            )}
+            <button
+              type="button"
+              onClick={() => onSelect(step)}
+              aria-current={selected ? "step" : undefined}
+              className={rowClasses}
+            >
+              {content}
+            </button>
           </li>
         );
       })}

@@ -11,7 +11,7 @@ import { deriveAccent, parseHex, type AccentPalette } from "@/lib/color";
 export const PAGE_BACKGROUND = "#07080a";
 
 export const DEFAULT_PRODUCT_NAME = "AgentOS";
-export const DEFAULT_ACCENT_COLOR = "#6366f1";
+export const DEFAULT_ACCENT_COLOR = "#ff9b6b";
 
 export type ComplianceStatus = "planned" | "in-progress" | "achieved";
 

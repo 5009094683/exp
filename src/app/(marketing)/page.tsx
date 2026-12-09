@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EarlyAccessButton } from "@/components/leads/early-access-button";
@@ -15,10 +15,11 @@ import {
   SecuritySection,
   SolutionsSection,
 } from "@/components/marketing/home/sections";
-import { Container } from "@/components/marketing/layout";
-import { HeroConsole } from "@/components/marketing/visuals/hero-console";
+import { Container, Eyebrow } from "@/components/marketing/layout";
+import { IncidentReport } from "@/components/marketing/visuals/incident-report";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
+import { showcaseRun } from "@/demo/runs";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -53,65 +54,78 @@ const faq: FaqItem[] = [
   {
     question: "How is it priced?",
     answer:
-      "Per agent per month, with a number of executions included and metered usage beyond that. Enterprise licensing is available for large fleets. The pricing page has the details and an estimator.",
+      "The planned pricing is per agent per month, with executions included and metered usage beyond that. The pricing page has the proposed rates and an estimator.",
   },
 ];
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-grid mask-b-from-30% mask-b-to-85% opacity-70"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-64 left-1/2 h-[560px] w-[1100px] -translate-x-1/2 rounded-full bg-accent/25 blur-[140px]"
-      />
-
-      <Container className="relative pt-16 pb-20 md:pt-24 md:pb-28">
-        <div className="mx-auto max-w-5xl text-center">
-          <Link
-            href="/early-access"
-            className="group inline-flex animate-fade-up items-center gap-2.5 rounded-full border border-line-strong bg-white/[0.04] py-1 pr-3 pl-1.5 text-[13px] text-fg-muted transition-colors hover:border-white/25 hover:text-fg"
-          >
-            <span className="rounded-full bg-accent/20 px-2 py-0.5 text-xs font-medium text-accent-text">
-              Early access
-            </span>
-            Now accepting requests
-            <ArrowRight
-              className="size-3.5 transition-transform group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </Link>
-
-          <h1 className="mt-7 animate-fade-up text-gradient text-[2.6rem] leading-[1.04] font-semibold tracking-[-0.035em] anim-delay-75 sm:text-6xl lg:text-7xl">
-            Run thousands of AI agents.
-            <br className="hidden lg:block" /> Keep control of every action.
-          </h1>
-
-          <p className="mx-auto mt-7 max-w-2xl animate-fade-up text-lg leading-relaxed text-fg-muted anim-delay-150 md:text-xl">
-            {site.product.name} is the operating system for autonomous agents: orchestration,
-            memory, MCP integrations, permissions, audit logs and sandboxed execution on one
-            platform your security team can sign off on.
-          </p>
-
-          <div className="mt-10 flex animate-fade-up flex-wrap items-center justify-center gap-3 anim-delay-200">
-            <EarlyAccessButton source="hero" size="lg" />
-            <Button asChild variant="secondary" size="lg">
-              <Link href="/console">
-                Explore the demo console
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </Button>
+    <section aria-labelledby="field-guide-title" className="relative overflow-hidden field-desk">
+      <Container className="relative">
+        <div className="flex items-center justify-between gap-4 border-b border-line-strong py-4 font-mono text-[10px] tracking-[0.13em] text-fg-muted uppercase">
+          <span className="inline-flex items-center gap-2">
+            <span className="registration-mark" aria-hidden="true" /> Operations field guide
+          </span>
+          <span>Edition 01</span>
+        </div>
+        <div className="grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[1.12fr_1fr] lg:gap-16 lg:py-16">
+          <div className="min-w-0 animate-fade-up">
+            <Eyebrow>{site.product.name} / Private early access</Eyebrow>
+            <h1
+              id="field-guide-title"
+              className="mt-6 max-w-[13ch] text-[clamp(2.85rem,5.2vw,4.7rem)] leading-[0.99] font-medium tracking-[-0.06em]"
+            >
+              An agent can propose a rollback.{" "}
+              <em className="block font-editorial font-normal tracking-[-0.055em] text-accent-text">
+                You decide if it runs.
+              </em>
+            </h1>
+            <p className="mt-6 max-w-[45ch] text-base leading-relaxed text-fg-muted md:text-lg">
+              {site.product.name} gives teams a record of what their AI agents do. Follow a sample
+              incident from the first alert to the engineer’s approval and the final recovery check.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button asChild size="lg">
+                <Link href={`/console/runs/${showcaseRun.id}`}>
+                  Inspect the demo trace
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              </Button>
+              <EarlyAccessButton source="hero" variant="outline" size="lg" />
+            </div>
+          </div>
+          <div className="min-w-0 animate-fade-up anim-delay-150">
+            <IncidentReport />
           </div>
         </div>
-
-        <HeroConsole className="mt-16 animate-fade-up anim-delay-300 md:mt-20" />
-        <p className="mt-5 text-center text-[13px] text-fg-subtle">
-          A run from the demo workspace: an incident investigated, a rollback approved by the
-          on-call engineer, recovery verified.
-        </p>
+        <nav
+          aria-label="Field guide index"
+          className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line-strong py-5 text-sm"
+        >
+          <span className="inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.13em] text-fg-subtle uppercase">
+            <ArrowDownRight className="size-3.5" aria-hidden="true" /> Field index
+          </span>
+          {(
+            [
+              ["Platform", "/platform"],
+              ["Security roadmap", "/security"],
+              ["Company", "/company"],
+              ["Contact", "/contact"],
+            ] as const
+          ).map(([label, href]) => (
+            <Link
+              key={href}
+              href={href}
+              className="group inline-flex items-center gap-1 text-fg-muted hover:text-fg"
+            >
+              {label}
+              <ArrowUpRight
+                className="size-3 text-accent-text transition-transform group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          ))}
+        </nav>
       </Container>
     </section>
   );
